@@ -61,10 +61,9 @@ hijau lagi.
 
 - **Cloud 60/60 selaras** (`migration list` 18 Okt), keempat migration baru sudah
   di produksi.
-- **Windows memesan port 54217–54916** (Hyper-V/WSL), termasuk 54322 milik
-  database lokal. Gejalanya `supabase start` gagal dengan _"bind: An attempt was
-  made to access a socket in a way forbidden"_. Obatnya, di PowerShell
-  Administrator: `net stop winnat` lalu `net start winnat`.
+- **Windows memesan port 54217–54916** (Hyper-V/WSL), termasuk port bawaan
+  Supabase 54322. Database lokal sekarang memakai port 55432 agar tidak bentrok
+  dengan rentang tersebut; helper tes integrasi memakai port yang sama.
 
 ### Belum disinkronkan
 

@@ -29,7 +29,7 @@
 import postgres from 'postgres';
 
 /** URL Postgres lokal baku dari `supabase start`. */
-const LOCAL_DB_URL = 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
+const LOCAL_DB_URL = 'postgresql://postgres:postgres@127.0.0.1:55432/postgres';
 
 /**
  * Tolak apa pun yang bukan localhost.

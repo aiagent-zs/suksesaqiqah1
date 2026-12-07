@@ -65,7 +65,8 @@ MENULIS baris. Host diperiksa dari hasil parse URL, bukan pencarian substring â€
 `postgres://user@evil.test/db?host=127.0.0.1` memuat "127.0.0.1" tetapi
 tersambung ke tempat lain.
 
-Ganti target lewat `TEST_DB_URL` bila port lokal Anda berbeda.
+Database Supabase lokal memakai port `55432`. Ganti target lewat `TEST_DB_URL`
+bila port lokal Anda berbeda.
 
 ## Satu jebakan khas RLS
 
