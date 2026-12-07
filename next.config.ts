@@ -58,6 +58,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   env: { REPO_IMAGES: JSON.stringify(repoImages) },
   // `x-powered-by: Next.js` hanya memberi tahu penyerang versi apa yang dicari.
   poweredByHeader: false,
