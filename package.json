@@ -46,13 +46,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-<<<<<<< HEAD
     "eslint": "^10",
-    "eslint-config-next": "16.4.2",
-=======
-    "eslint": "^9",
     "eslint-config-next": "16.4.6",
->>>>>>> origin/dev
     "jsdom": "^29.1.1",
     "postgres": "^3.4.9",
     "prettier": "^3.10.1",
