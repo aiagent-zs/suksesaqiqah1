@@ -78,7 +78,7 @@ export function SubmitBar({
   pending,
   disabled,
   onSubmit,
-  label = 'Kirim Pesanan',
+  label = 'Kirim & Bayar',
 }: {
   /** Teks tombol; checkout aqiqah memakai "Periksa Pesanan" di tampilan isian. */
   label?: string;

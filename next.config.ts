@@ -29,17 +29,22 @@ const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
  * jadi `*.supabase.co` wajib ada di `connect-src` & `img-src`; origin dari env
  * menambahkan Supabase lokal saat dev.
  *
+ * Durian Checkout: script dari `js.durianpay.id`, modalnya iframe
+ * `checkout*.durianpay.id` yang juga dipanggil SDK-nya lewat fetch. Tracker
+ * analitiknya (cloudfront) sengaja tidak diizinkan; pembayaran tidak butuh itu.
+ *
  * `frame-ancestors 'self'`: tidak ada mitra yang menyematkan halaman ini lewat
  * iframe. Kalau mini app LinkAja ternyata memakai iframe, tambahkan origin-nya
  * di sini — gejalanya halaman putih di dalam aplikasi LinkAja.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://js.durianpay.id${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://*.supabase.co ${supabaseOrigin}`,
+  `img-src 'self' data: blob: https://*.supabase.co https://*.durianpay.id ${supabaseOrigin}`,
   "font-src 'self'",
-  `connect-src 'self' https://*.supabase.co wss://*.supabase.co ${supabaseOrigin}${isDev ? ' ws:' : ''}`,
+  `connect-src 'self' https://*.durianpay.id https://*.supabase.co wss://*.supabase.co ${supabaseOrigin}${isDev ? ' ws:' : ''}`,
+  "frame-src 'self' https://*.durianpay.id",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

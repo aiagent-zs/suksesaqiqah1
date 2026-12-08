@@ -220,7 +220,7 @@ function fillValid() {
 function submit() {
   clickText('Periksa Pesanan');
   const send = [...document.querySelectorAll('button')].find((b) =>
-    b.textContent?.includes('Kirim Pesanan'),
+    b.textContent?.includes('Kirim & Bayar'),
   );
   if (send) act(() => send.click());
 }
@@ -773,7 +773,7 @@ describe('layar sukses', () => {
  */
 describe('layar periksa', () => {
   const sendButton = () =>
-    [...document.querySelectorAll('button')].find((b) => b.textContent?.includes('Kirim Pesanan'));
+    [...document.querySelectorAll('button')].find((b) => b.textContent?.includes('Kirim & Bayar'));
 
   it('isian sah membuka layar periksa tanpa mengirim apa pun', () => {
     mount();

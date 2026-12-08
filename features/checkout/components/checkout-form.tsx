@@ -542,7 +542,7 @@ export function CheckoutForm({
   }
 
   /**
-   * Tombol "Kirim Pesanan" di layar periksa. Tidak memvalidasi ulang: layar
+   * Tombol "Kirim & Bayar" di layar periksa. Tidak memvalidasi ulang: layar
    * itu hanya terbuka lewat `openReview` dan tidak punya isian yang bisa
    * diubah. Penjaga terakhirnya tetap `create_guest_order` di server.
    */
@@ -616,8 +616,7 @@ export function CheckoutForm({
     return (
       <SuccessPanel
         orderNumber={done.order_number}
-        total={done.total_amount}
-        paymentUrl={done.payment_url ?? null}
+        paymentModal={done.payment_modal ?? null}
         phone={draft.phone}
         waHref={siteConfig.whatsapp.href(
           orderWhatsAppMessage({
@@ -784,7 +783,7 @@ export function CheckoutForm({
             <CheckoutSection
               id="bagian-periksa"
               title="Periksa sebelum dikirim"
-              hint="Pesanan tercatat begitu Anda menekan Kirim Pesanan. Nama dan tanggal lahir anak dicetak di sertifikat aqiqah."
+              hint="Pesanan tercatat begitu Anda menekan Kirim & Bayar. Nama dan tanggal lahir anak dicetak di sertifikat aqiqah."
             >
               <OrderReview
                 draft={draft}
@@ -807,8 +806,8 @@ export function CheckoutForm({
 
               <p className="bg-surface-muted text-ink flex items-start gap-2.5 rounded-lg p-4 text-sm leading-6">
                 <ShieldCheck aria-hidden className="text-primary mt-0.5 size-5 shrink-0" />
-                Setelah Anda menekan Kirim Pesanan, kami menampilkan nomor pesanan dan cara
-                pembayarannya. Simpan nomor itu untuk melacak pesanan.
+                Setelah Anda menekan Kirim & Bayar, pesanan tercatat dan halaman pembayaran
+                langsung terbuka. Nomor pesanan tampil di belakangnya; simpan untuk melacak.
               </p>
             </CheckoutSection>
 
