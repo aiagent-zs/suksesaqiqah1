@@ -133,7 +133,7 @@ describe('pemilih paket katering', { timeout: 30_000 }, () => {
     });
     expect(container!.textContent).toContain('Jumlah box harus bilangan bulat');
     const send = [...container!.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('Kirim Pesanan'),
+      b.textContent?.includes('Kirim & Bayar'),
     )!;
     act(() => send.click());
     expect(container!.textContent).toContain('Ayam Bakar: Jumlah box harus bilangan bulat');
@@ -148,7 +148,7 @@ describe('pemilih paket katering', { timeout: 30_000 }, () => {
         .click(),
     );
     const send = [...container!.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('Kirim Pesanan'),
+      b.textContent?.includes('Kirim & Bayar'),
     )!;
     act(() => send.click());
     const text = container!.textContent ?? '';
@@ -161,7 +161,7 @@ describe('pemilih paket katering', { timeout: 30_000 }, () => {
   it('tombol kirim ada di bar yang menempel di bawah, bertipe button', async () => {
     await mount();
     const send = [...container!.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('Kirim Pesanan'),
+      b.textContent?.includes('Kirim & Bayar'),
     )!;
     expect(send.type).toBe('button');
     expect(send.parentElement!.className).toMatch(/sticky bottom-0/);

@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getChannel } from '@/lib/brand-server';
 import { cateringCheckoutSchema } from '@/features/catering/schema';
 import type { CateringOrderResult } from '@/features/catering/queries';
-import { createPaymentLink } from '@/features/payments/durianpay';
+import { createCheckoutOrder } from '@/features/payments/durianpay';
 import { RateLimiter, rateLimitKeyFrom } from '@/lib/security/rate-limit';
 import { scopedInternalError, validationError, type ActionResult } from './result';
 
@@ -113,14 +113,14 @@ export async function createCateringOrderAction(
     return internalError('Pesanan tidak terbentuk', { message: 'RPC mengembalikan null' });
 
   const order = result as unknown as CateringOrderResult;
-  // Gagal membuat link tidak menggagalkan pesanan — order sudah tersimpan, dan
+  // Gagal membuat order Durianpay tidak menggagalkan pesanan: order sudah tersimpan, dan
   // layar sukses jatuh kembali ke WhatsApp admin.
-  const payment_url = await createPaymentLink({
+  const payment = await createCheckoutOrder({
     order_number: order.order_number,
     total_amount: Number(order.total_amount),
     name: data.name,
     phone: data.phone,
     email: data.email,
   });
-  return { ok: true, data: { ...order, payment_url } };
+  return { ok: true, data: { ...order, ...payment } };
 }

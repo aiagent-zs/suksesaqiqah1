@@ -1,4 +1,5 @@
 import 'server-only';
+import type { DurianpayModal } from '@/features/payments/durianpay';
 import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/types/database';
 import { metaItems } from '@/features/services/meta';
@@ -112,6 +113,6 @@ export type GuestOrderResult = {
   total_amount: number;
   status: Database['public']['Enums']['order_status'];
   payment_status: Database['public']['Enums']['payment_status'];
-  /** Halaman bayar Durianpay; `null` bila belum dikonfigurasi atau gagal dibuat. */
-  payment_url?: string | null;
+  /** Bahan modal checkout Durianpay; `null` bila order Durianpay tidak terbentuk. */
+  payment_modal?: DurianpayModal | null;
 };

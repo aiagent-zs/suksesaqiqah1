@@ -56,6 +56,10 @@ export function normalizeMobile(phone: string): string | null {
 /**
  * Isi `POST /v1/orders`.
  *
+ * Tanpa `is_payment_link`: order payment link membuat modal checkout memulai
+ * dari halaman ringkasan pesanan dan berakhir di halaman sukses ala payment
+ * link, dua langkah yang mengulang apa yang sudah dilihat pemesan di form.
+ *
  * `items` wajib untuk metode LinkAja dan BNPL (docs Create Order); tanpanya
  * metode itu gagal di halaman bayar sementara DANA tetap jalan. Satu baris
  * seharga total, bukan rincian per paket: jumlah rincian yang tidak pas dengan
@@ -74,7 +78,6 @@ export function orderPayload(order: {
     amount,
     currency: 'IDR',
     payment_option: 'full_payment',
-    is_payment_link: true,
     order_ref_id: order.order_number,
     customer: {
       given_name: order.name,
@@ -86,31 +89,53 @@ export function orderPayload(order: {
 }
 
 /**
- * Buat payment link untuk satu order (pelunasan penuh).
+ * Yang dibutuhkan `Durianpay.init()` di browser untuk membuka modal checkout
+ * (docs "Quick Start: JavaScript"): `id` dan `access_token` dari respons
+ * `POST /v1/orders`. `access_token` memang dirancang untuk dikirim ke klien.
+ */
+export type DurianpayModal = {
+  order_id: string;
+  access_token: string;
+  customer_id: string | null;
+  sandbox: boolean;
+};
+
+/**
+ * Buat order Durianpay untuk satu pesanan (pelunasan penuh).
  *
- * `order_ref_id` = nomor order kita — dari situlah webhook menemukan order-nya
- * kembali. Mengembalikan `null` bila kunci belum diisi atau Durianpay menolak:
+ * `order_ref_id` = nomor order kita, dan dari situlah webhook menemukan
+ * order-nya kembali. `null` bila kunci belum diisi atau Durianpay menolak:
  * order sudah tersimpan, jadi pemesan tetap bisa dilayani lewat WhatsApp.
  */
-export async function createPaymentLink(order: {
+export async function createCheckoutOrder(order: {
   order_number: string;
   total_amount: number;
   name: string;
   phone: string;
   email?: string | null;
-}): Promise<string | null> {
+}): Promise<{ payment_modal: DurianpayModal | null }> {
   try {
     const data = await dpFetch('/orders', {
       method: 'POST',
       body: JSON.stringify(orderPayload(order)),
     });
-    const code = data?.payment_link_url;
-    return typeof code === 'string' && code
-      ? `https://${sandbox() ? 'links-sandbox' : 'links'}.durianpay.id/payment/${code}`
-      : null;
+    const str = (v: unknown) => (typeof v === 'string' && v ? v : null);
+    const orderId = str(data?.id);
+    const token = str(data?.access_token);
+    return {
+      payment_modal:
+        orderId && token
+          ? {
+              order_id: orderId,
+              access_token: token,
+              customer_id: str(data?.customer_id),
+              sandbox: sandbox(),
+            }
+          : null,
+    };
   } catch (err) {
-    console.error('[durianpay] gagal membuat payment link', err);
-    return null;
+    console.error('[durianpay] gagal membuat order', err);
+    return { payment_modal: null };
   }
 }
 

@@ -33,6 +33,7 @@ import { AddressPicker } from '@/features/checkout/components/address-picker';
 import { FieldError } from '@/features/checkout/components/steps/field-error';
 import { StepperButton } from '@/features/checkout/components/steps/stepper-button';
 import { ErrorSummary } from '@/features/checkout/components/steps/error-summary';
+import type { DurianpayModal } from '@/features/payments/durianpay';
 import { SuccessPanel } from '@/features/checkout/components/steps/success-panel';
 import { OrderAside } from '@/features/checkout/components/steps/order-aside';
 import { CheckoutSection, SubmitBar } from '@/features/checkout/components/steps/checkout-section';
@@ -154,7 +155,7 @@ export function CateringForm({
   const [done, setDone] = useState<{
     orderNumber: string;
     total: number;
-    paymentUrl: string | null;
+    paymentModal: DurianpayModal | null;
   } | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -308,7 +309,7 @@ export function CateringForm({
         setDone({
           orderNumber: result.data.order_number,
           total: Number(result.data.total_amount),
-          paymentUrl: result.data.payment_url ?? null,
+          paymentModal: result.data.payment_modal ?? null,
         });
         window.scrollTo({ top: 0 });
         return;
@@ -325,8 +326,7 @@ export function CateringForm({
     return (
       <SuccessPanel
         orderNumber={done.orderNumber}
-        total={done.total}
-        paymentUrl={done.paymentUrl}
+        paymentModal={done.paymentModal}
         phone={draft.phone}
         waHref={siteConfig.whatsapp.href(
           orderWhatsAppMessage({
@@ -808,8 +808,8 @@ export function CateringForm({
 
             <p className="bg-surface-muted text-ink flex items-start gap-2.5 rounded-lg p-4 text-sm leading-6">
               <ShieldCheck aria-hidden className="text-primary mt-0.5 size-5 shrink-0" />
-              Setelah Anda menekan Kirim Pesanan, kami menampilkan nomor pesanan dan cara
-              pembayarannya. Simpan nomor itu untuk melacak pesanan.
+              Setelah Anda menekan Kirim & Bayar, pesanan tercatat dan halaman pembayaran
+              langsung terbuka. Nomor pesanan tampil di belakangnya; simpan untuk melacak.
             </p>
           </CheckoutSection>
 
